@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The clause excludes zero states and leaves the positive dimension free. The dimension used in the numerical figure imposes no bound on this existential statement.",
+      "clause": "realization",
+      "conclusion": "A witness in any positive finite dimension proves the target. The negation asserts impossibility across all positive finite dimensions.",
+      "definitions": "The dimension counts finitely many states and all four matrices are square and real. The class is determined by the ordered signs and the three symmetry constraints.",
+      "dependencies": "The open question is in Section Six on printed page twenty-two. The identity of this case follows from Section Four, subsection Four, and Table One.",
+      "hypotheses": "The state count is positive and the remaining conjuncts require the Markov conditions, the scalar unitary centralizer, and the prescribed symmetries.",
+      "nonvacuity": "Existence requires matrices that meet the later conjuncts simultaneously. Naming a Cartan class supplies no generator witness by itself.",
+      "quantifiers": "One natural number and one generator with its three symmetry matrices are existentially quantified together. The generator conditions are imposed on this single tuple.",
+      "scope_and_credit": "The four original authors pose a construction or impossibility question for each unresolved class. This clause takes their BDI plus minus case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper and Lean allow zero rates. When the state count is one the off-diagonal condition is empty, and the column condition still forces the sole entry to be zero.",
+      "clause": "generator",
+      "conclusion": "The two Lean conjuncts express the entrywise rate test and conservation of each column exactly as in the statement.",
+      "definitions": "A real matrix generates the column-vector evolution in the paper. Probability conservation gives zero column sums, and rate nonnegativity is imposed away from the diagonal.",
+      "dependencies": "Section One, Equations Two through Four, uses real entries, off-diagonal nonnegativity and zero column sums with the stated column-vector convention.",
+      "hypotheses": "The real field and the common finite state index are fixed by the surrounding existential binder, which also requires a positive state count.",
+      "nonvacuity": "The column-sum test applies to every allowed witness and determines each diagonal entry from its column’s off-diagonal entries. The symmetry conditions still constrain the witness.",
+      "quantifiers": "For every pair of distinct state indices the entry is nonnegative. For each fixed column the sum ranges over every row of the same matrix.",
+      "scope_and_credit": "The Markov conditions come from the four authors’ generator definition on printed page three and apply to the ambient generator in its state basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and all unit-modulus scalar matrices qualify in every positive dimension. Unit modulus for the resulting scalar follows from the unitary antecedent.",
+      "clause": "unitary-irreducibility",
+      "conclusion": "Every qualifying unitary must be scalar. Commutation with the generator is equivalent to commutation with its scalar trace shift.",
+      "definitions": "The entrywise real-to-complex image provides the matrix used in the two products. A trivial unitary centralizer consists of scalar unitaries.",
+      "dependencies": "Section Two discusses commuting unitaries around Equation Five. Section Three, printed page nine, again identifies irreducibility with absence of additional unitary symmetries.",
+      "hypotheses": "Unitary group membership and equality of both multiplication orders are the two antecedents. Scalar multiplication of the identity has the same size as the generator.",
+      "nonvacuity": "A nonscalar commuting unitary would fail this clause even for a generator satisfying the rate and column constraints. The quantifier therefore tests the whole generator.",
+      "quantifiers": "The target universally quantifies over same-sized complex matrices, restricts to unitaries commuting with the generator, and then existentially quantifies the scalar for each qualifying unitary.",
+      "scope_and_credit": "The paper’s classification condition concerns the unitary symmetries of the matrix. The clause captures this condition for the proposed finite generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity of the state count removes division by zero. A zero trace is allowed and gives the original matrix as its own shift.",
+      "clause": "trace-shift",
+      "conclusion": "The local definition implements the traceless shifted matrix in Equation Six. Its off-diagonal entries coincide with those of the generator.",
+      "definitions": "The scalar is the trace of the real generator divided by the state count. Subtracting that scalar times the identity implements the prescribed centering.",
+      "dependencies": "Equation Six divides the trace of the generator by the trace of the identity. In the indexed square matrix that identity trace equals the state count.",
+      "hypotheses": "The state count is positive, so its real cast is nonzero. The identity and the generator have the same row and column types.",
+      "nonvacuity": "The shift is fixed by the generator and dimension. A candidate cannot select an independent centered matrix to satisfy the symmetry equations.",
+      "quantifiers": "For each candidate matrix and positive dimension, the shifted matrix is determined by one local definition. All subsequent symmetry equations use that same shifted matrix.",
+      "scope_and_credit": "The shift follows the authors’ convention on printed page five, while the rate and probability conservation conditions refer to the original generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Clearing inverses is valid in every permitted dimension because the indexed matrices are units and the inverse of the chiral matrix is itself.",
+      "clause": "three-symmetries",
+      "conclusion": "The chiral operator negates the shifted matrix, the plus transpose symmetry preserves it, and the minus transpose symmetry negates it.",
+      "definitions": "The equations use transpose for both indexed operators and ordinary conjugation for the chiral operator. Right multiplication by the corresponding symmetry clears each inverse.",
+      "dependencies": "Equations Seven through Nine define the three transformations on printed page five. Equation Six gives their shifted input.",
+      "hypotheses": "The indexed matrices are units and the chiral matrix is an involution, making all three similarity operations well defined.",
+      "nonvacuity": "Each operator must satisfy its specified equation for the same matrix, along with the extra normalization and product constraints. A single symmetry supplies only part of the required data.",
+      "quantifiers": "Three real symmetry matrices are quantified in the same dimension as the generator. Each equality refers to the single trace-shifted matrix.",
+      "scope_and_credit": "The three signs in the transformation laws are from the authors’ definitions. The signs of the individual normalizations are imposed by the selected Table One row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An invertible real skew-symmetric operator forces even dimension. Leaving all positive dimensions in the binder lets the stated equations exclude odd ones.",
+      "clause": "normalizations",
+      "conclusion": "The resulting ordered normalization signs are minus for the plus-indexed operator, plus for the minus-indexed operator, and plus for the square of the chiral operator.",
+      "definitions": "For an invertible real matrix, a signed product with its inverse transpose is equivalent to the same signed relation between the transpose and the matrix.",
+      "dependencies": "Equations Ten through Twelve specify the three normalizations and Table One, printed page seven, gives the ordered signs for BDI plus minus.",
+      "hypotheses": "Both indexed matrices are invertible. The plus-indexed matrix is skew-symmetric and the minus-indexed matrix is symmetric. The chiral matrix is involutive.",
+      "nonvacuity": "Explicit invertibility removes the zero matrices as spurious transpose symmetries. The chiral involution also gives its inverse directly.",
+      "quantifiers": "The signs are prescribed for the chosen class and constrain each simultaneously chosen symmetry matrix. They are constants rather than further quantified choices.",
+      "scope_and_credit": "These signs distinguish the chosen case from the paper’s analytic BDI double plus family in Section Three, subsection Five, and from the BDI double minus question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signs and invertibility justify the compatibility implication across all positive finite dimensions, including singular candidate generators.",
+      "clause": "composition",
+      "conclusion": "With these transpose signs the reversed product is the negative inverse of the derived operator. Since that operator is its own inverse, the compatibility sign is negative.",
+      "definitions": "The inverse transpose means the inverse of the transpose. The Lean product equality gives the same ordered derived operator by right multiplication with that inverse.",
+      "dependencies": "The derived product appears after Equation Thirteen. Equation Fourteen relates its square to the signed normalizations, and Table Two records the negative compatibility sign.",
+      "hypotheses": "The indexed matrices are invertible and have the stated skew and symmetric transposes. The square of the derived matrix equals the identity.",
+      "nonvacuity": "The product equality makes the chiral matrix depend on the indexed pair. Its square must still satisfy the class constraint and cannot be assigned independently.",
+      "quantifiers": "The existentially bound chiral matrix is uniquely determined by the two indexed matrices because the transpose of the minus-indexed matrix is invertible.",
+      "scope_and_credit": "The authors give this compatibility as part of the general classification. Its specialization here follows from the frozen conjuncts and adds no independent witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8315f214f3b23eaac6d3529be1a00121d0b446a22e728a9225d6b1e3ee5fd8fa",
+  "repository": "lean4human/L4H-20261211-182734-F429-MarkovRealizationOfTheBdiPlusMinusSymmetryClass",
+  "reviewer_operation": "site-review-M6ADk0wJeZuUOwNyyZlAUCEqG68gtBkjW_TlIzVEDnU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Section Six question on printed page twenty-two can be answered separately for each of the four classes identified by Section Four and Table One. For BDI plus minus, the frozen statement and Lean cover positive finite dimension, the real Markov generator conditions, scalar unitary centralizer, centering, the three real symmetry equations, and the signed normalizations and derived product. The negative compatibility sign follows from the same clauses. The existential direction permits a witness of any allowed size, and its negation excludes every witness. Section Four gives numerical evidence while Section Six leaves the existence question open. The analytic BDI double plus family and the Section Two steady-state block conjecture concern separate claims.",
+  "source_digest": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917",
+  "target_id": "proposition"
+}
