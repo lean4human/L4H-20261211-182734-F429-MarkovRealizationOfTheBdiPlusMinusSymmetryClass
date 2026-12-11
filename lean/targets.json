@@ -24,6 +24,30 @@
           "value": "解决此题可确定作者留下的四个对称类之一能否在有限状态马尔可夫动力学的速率约束与概率守恒条件下实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive state count excludes the empty generator and makes the trace average meaningful. Zero rates are allowed. In dimension one a real skew-symmetric matrix is zero and therefore supplies no invertible positive-indexed witness.",
+        "correspondence": {
+          "conclusion": "There exists at least one such state count and generator with all the required symmetry witnesses. Negating this proposition excludes a witness in every positive finite dimension.",
+          "correspondence": "The Lean definition binds the state count and all real matrices together. It states the unitary centralizer on the entrywise complex image and writes the three similarity equations and the derived product after multiplying through by the appropriate invertible factors.",
+          "definitions": "The generator has nonnegative off-diagonal real entries and zero column sums. Every commuting complex unitary is scalar. The shifted generator subtracts the trace divided by the state count times the identity.",
+          "hypotheses": "The state count is positive and finite. The two transpose operators are real and invertible, with the positive-indexed operator skew-symmetric and the negative-indexed operator symmetric. The derived real chiral operator squares to the identity.",
+          "reviewer": "site-review-M6ADk0wJeZuUOwNyyZlAUCEqG68gtBkjW_TlIzVEDnU",
+          "scope": "The registered proposition is one case of the paper’s four class realization questions. The BDI double minus case changes the square of the chiral operator and the compatibility sign. The steady-state block conjecture on printed pages four and five concerns a separate change-of-basis problem.",
+          "source_statement": "Section Six, printed page twenty-two, asks for constructions or no-go theorems for the remaining four classes. Section Four, subsection Four, explicitly places BDI plus minus among them. Table One gives the signs of this case."
+        },
+        "dependencies": "Section One gives the Markov conditions. Section Two defines unitary irreducibility, the trace shift and the symmetry identities. Tables One and Two fix the signs. Section Four locates the numerical outcome and Section Six formulates the open question. The Lean statement imports Mathlib.",
+        "domains": "A natural number indexes the states and real square matrices carry the generator and its symmetry operators. The test for a commuting unitary quantifies over complex matrices of that same size.",
+        "evidence": {
+          "audit_sha256": "3612a80d761ce20b5ba536f61200d4779a44af178f3f935bcecd26ff3324d10f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8315f214f3b23eaac6d3529be1a00121d0b446a22e728a9225d6b1e3ee5fd8fa"
+        },
+        "nonvacuity": "A positive verdict on the proposition requires actual simultaneous witnesses for the generator and both transpose symmetries, with the chiral matrix determined by their product. A negative verdict requires excluding every allowed dimension.",
+        "preparer": "site-publication-4ef96025ce1d6c7046123e0348b8a1298a980714",
+        "reviewer": "site-review-M6ADk0wJeZuUOwNyyZlAUCEqG68gtBkjW_TlIzVEDnU",
+        "source_sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917",
+        "target_digest": "9abf9ac05e9b28e9bc2f7e8234e7bb7af22c2951f6379f10d7240dcdfafd13da"
+      },
       "source": {
         "authors": [
           "Lucas Sá",
@@ -37,7 +61,7 @@
         "revision": "4ef96025ce1d6c7046123e0348b8a1298a980714",
         "sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9abf9ac05e9b28e9bc2f7e8234e7bb7af22c2951f6379f10d7240dcdfafd13da"
     }
   }
