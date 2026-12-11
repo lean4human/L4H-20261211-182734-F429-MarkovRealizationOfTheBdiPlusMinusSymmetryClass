@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite-state continuous-time Markov generator in the symmetry class $\\mathrm{BDI}^{+-}$? Construct a generator satisfying the conditions below, or prove that none exists for any positive finite number of states.",
+      "id": "realization",
+      "lean_fragment": "  ∃ (n : ℕ) (L Rplus Rminus S : Matrix (Fin n) (Fin n) ℝ),\n    let A := L - (Matrix.trace L / (n : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ)\n    let LC : Matrix (Fin n) (Fin n) ℂ := L.map Complex.ofReal\n    0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of states is a positive integer $N$. In the state basis the continuous-time generator is a real matrix $L\\in\\mathbb R^{N\\times N}$ with\n\n$$\nL_{ij}\\geq 0\\quad(i\\ne j),\\qquad \\sum_{i=1}^N L_{ij}=0\\quad(1\\leq j\\leq N).\n$$",
+      "id": "generator",
+      "lean_fragment": "    0 < n ∧\n    (∀ i j : Fin n, i ≠ j → 0 ≤ L i j) ∧\n    (∀ j : Fin n, Finset.sum Finset.univ (fun i : Fin n => L i j) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require that for every complex unitary matrix $U$ of size $N$, if $UL=LU$ after viewing $L$ as a complex matrix, then $U=zI_N$ for some $z\\in\\mathbb C$.",
+      "id": "unitary-irreducibility",
+      "lean_fragment": "    let LC : Matrix (Fin n) (Fin n) ℂ := L.map Complex.ofReal\n    0 < n ∧\n    (∀ i j : Fin n, i ≠ j → 0 ≤ L i j) ∧\n    (∀ j : Fin n, Finset.sum Finset.univ (fun i : Fin n => L i j) = 0) ∧\n    (∀ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n      U * LC = LC * U →\n      ∃ z : ℂ, U = z • (1 : Matrix (Fin n) (Fin n) ℂ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=L-\\frac{\\operatorname{tr}(L)}{N}I_N$, where $I_N$ is the identity.",
+      "id": "trace-shift",
+      "lean_fragment": "    let A := L - (Matrix.trace L / (n : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class requires real invertible matrices $R_{+}$ and $R_{-}$ and the derived real invertible matrix $S$ satisfying\n\n$$\nSAS^{-1}=-A,\\qquad R_{+}A^{\\mathsf T}R_{+}^{-1}=A,\\qquad R_{-}A^{\\mathsf T}R_{-}^{-1}=-A,\n$$",
+      "id": "three-symmetries",
+      "lean_fragment": "    IsUnit Rplus ∧ IsUnit Rminus ∧\n    Rplus.transpose = -Rplus ∧ Rminus.transpose = Rminus ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus ∧\n    S * Rminus.transpose = Rplus ∧\n    S * A = (-A) * S ∧\n    S * S = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_{+}R_{+}^{-\\mathsf T}=-I_N,\\qquad R_{-}R_{-}^{-\\mathsf T}=I_N,\\qquad S^2=I_N,\\qquad S=R_{+}R_{-}^{-\\mathsf T}.\n$$",
+      "id": "normalizations",
+      "lean_fragment": "    IsUnit Rplus ∧ IsUnit Rminus ∧\n    Rplus.transpose = -Rplus ∧ Rminus.transpose = Rminus ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus ∧\n    S * Rminus.transpose = Rplus ∧\n    S * A = (-A) * S ∧\n    S * S = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR_{+}R_{+}^{-\\mathsf T}=-I_N,\\qquad R_{-}R_{-}^{-\\mathsf T}=I_N,\\qquad S^2=I_N,\\qquad S=R_{+}R_{-}^{-\\mathsf T}.\n$$\n\nHere $R^{-\\mathsf T}=(R^{\\mathsf T})^{-1}$. The displayed conditions imply the sign relation $R_{+}R_{-}^{-\\mathsf T}=-R_{-}R_{+}^{-\\mathsf T}$.",
+      "id": "composition",
+      "lean_fragment": "    IsUnit Rplus ∧ IsUnit Rminus ∧\n    Rplus.transpose = -Rplus ∧ Rminus.transpose = Rminus ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus ∧\n    S * Rminus.transpose = Rplus ∧\n    S * A = (-A) * S ∧\n    S * S = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ef96025ce1d6c7046123e0348b8a1298a980714",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether at least one positive finite state count admits a generator in the BDI plus minus class. It specifies the rate conditions, the unitary irreducibility condition, and the signed symmetries on the trace-shifted generator.",
+      "credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard formulated the class realization question. Their classification and numerical survey identify the BDI plus minus case in the second version of their paper. The Lean target encodes that case, and the audit checks its correspondence to the paper.",
+      "motivation": "The authors ask which matrix symmetry classes can occur under the rate and probability conservation conditions of finite state Markov dynamics. Their search left the BDI plus minus case open.",
+      "statement": "Does there exist a finite-state continuous-time Markov generator in the symmetry class $\\mathrm{BDI}^{+-}$? Construct a generator satisfying the conditions below, or prove that none exists for any positive finite number of states.",
+      "title": "Markov realization of the BDI plus minus symmetry class"
+    },
+    "zh": {
+      "contribution": "本题询问是否至少有一个正的有限状态数可实现 BDI 正负类，并明确非对角速率、概率守恒、酉不可约性和移位生成元的各项带符号对称。",
+      "credit": "Lucas Sá、Pedro Ribeiro、Tomaž Prosen 和 Denis Bernard 提出对称类实现问题。论文第二版的分类和数值调查定位了 BDI 正负类。Lean 目标表述该情形，审核对照原文核验其对应关系。",
+      "motivation": "作者研究有限状态马尔可夫动力学在速率约束与概率守恒条件下能够实现哪些矩阵对称类。其数值搜索留下了 BDI 正负类的实现问题。",
+      "statement": "是否存在属于 $\\mathrm{BDI}^{+-}$ 对称类的有限状态连续时间马尔可夫生成元？请构造满足下列条件的生成元，或证明任意正的有限状态数下均不存在这样的生成元。",
+      "title": "BDI 正负对称类的马尔可夫实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182734-F429-MarkovRealizationOfTheBdiPlusMinusSymmetryClass",
+  "review_scope": {
+    "boundary_cases": "The positive state count excludes the empty generator and makes the trace average meaningful. Zero rates are allowed. In dimension one a real skew-symmetric matrix is zero and therefore supplies no invertible positive-indexed witness.",
+    "correspondence": {
+      "conclusion": "There exists at least one such state count and generator with all the required symmetry witnesses. Negating this proposition excludes a witness in every positive finite dimension.",
+      "correspondence": "The Lean definition binds the state count and all real matrices together. It states the unitary centralizer on the entrywise complex image and writes the three similarity equations and the derived product after multiplying through by the appropriate invertible factors.",
+      "definitions": "The generator has nonnegative off-diagonal real entries and zero column sums. Every commuting complex unitary is scalar. The shifted generator subtracts the trace divided by the state count times the identity.",
+      "hypotheses": "The state count is positive and finite. The two transpose operators are real and invertible, with the positive-indexed operator skew-symmetric and the negative-indexed operator symmetric. The derived real chiral operator squares to the identity.",
+      "reviewer": "site-review-M6ADk0wJeZuUOwNyyZlAUCEqG68gtBkjW_TlIzVEDnU",
+      "scope": "The registered proposition is one case of the paper’s four class realization questions. The BDI double minus case changes the square of the chiral operator and the compatibility sign. The steady-state block conjecture on printed pages four and five concerns a separate change-of-basis problem.",
+      "source_statement": "Section Six, printed page twenty-two, asks for constructions or no-go theorems for the remaining four classes. Section Four, subsection Four, explicitly places BDI plus minus among them. Table One gives the signs of this case."
+    },
+    "dependencies": "Section One gives the Markov conditions. Section Two defines unitary irreducibility, the trace shift and the symmetry identities. Tables One and Two fix the signs. Section Four locates the numerical outcome and Section Six formulates the open question. The Lean statement imports Mathlib.",
+    "domains": "A natural number indexes the states and real square matrices carry the generator and its symmetry operators. The test for a commuting unitary quantifies over complex matrices of that same size.",
+    "nonvacuity": "A positive verdict on the proposition requires actual simultaneous witnesses for the generator and both transpose symmetries, with the chiral matrix determined by their product. A negative verdict requires excluding every allowed dimension.",
+    "preparer": "site-publication-4ef96025ce1d6c7046123e0348b8a1298a980714",
+    "reviewer": "site-review-M6ADk0wJeZuUOwNyyZlAUCEqG68gtBkjW_TlIzVEDnU",
+    "source_sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917",
+    "target_digest": "9abf9ac05e9b28e9bc2f7e8234e7bb7af22c2951f6379f10d7240dcdfafd13da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucas Sá",
+      "Pedro Ribeiro",
+      "Tomaž Prosen",
+      "Denis Bernard"
+    ],
+    "locator": "Section Six, first paragraph on printed page twenty-two, read with Section Two, Table One, and Section Four, subsection Four.",
+    "path": "README.md",
+    "prior_credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard posed the realization or impossibility question for the four unresolved classes. This statement isolates the BDI plus minus case they identify.",
+    "revision": "4ef96025ce1d6c7046123e0348b8a1298a980714",
+    "sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917"
+  },
+  "source_digest": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917",
+  "sources": {
+    "README.md": {
+      "sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (L Rplus Rminus S : Matrix (Fin n) (Fin n) ℝ),\n    let A := L - (Matrix.trace L / (n : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ)\n    let LC : Matrix (Fin n) (Fin n) ℂ := L.map Complex.ofReal\n    0 < n ∧\n    (∀ i j : Fin n, i ≠ j → 0 ≤ L i j) ∧\n    (∀ j : Fin n, Finset.sum Finset.univ (fun i : Fin n => L i j) = 0) ∧\n    (∀ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n      U * LC = LC * U →\n      ∃ z : ℂ, U = z • (1 : Matrix (Fin n) (Fin n) ℂ)) ∧\n    IsUnit Rplus ∧ IsUnit Rminus ∧\n    Rplus.transpose = -Rplus ∧ Rminus.transpose = Rminus ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus ∧\n    S * Rminus.transpose = Rplus ∧\n    S * A = (-A) * S ∧\n    S * S = 1\n",
+    "state": "preparing",
+    "target_digest": "9abf9ac05e9b28e9bc2f7e8234e7bb7af22c2951f6379f10d7240dcdfafd13da"
+  },
+  "target_id": "proposition"
+}
