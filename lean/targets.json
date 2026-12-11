@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182734-F429-MarkovRealizationOfTheBdiPlusMinusSymmetryClass",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite-state continuous-time Markov generator in the symmetry class $\\mathrm{BDI}^{+-}$? Construct a generator satisfying the conditions below, or prove that none exists for any positive finite number of states.",
+          "title": "Markov realization of the BDI plus minus symmetry class",
+          "value": "Resolving this case determines whether one of the symmetry classes left open by the authors is attainable under the rate and probability-conservation constraints of finite-state Markov dynamics."
+        },
+        "zh": {
+          "statement": "是否存在属于 $\\mathrm{BDI}^{+-}$ 对称类的有限状态连续时间马尔可夫生成元？请构造满足下列条件的生成元，或证明任意正的有限状态数下均不存在这样的生成元。",
+          "title": "BDI 正负对称类的马尔可夫实现",
+          "value": "解决此题可确定作者留下的四个对称类之一能否在有限状态马尔可夫动力学的速率约束与概率守恒条件下实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucas Sá",
+          "Pedro Ribeiro",
+          "Tomaž Prosen",
+          "Denis Bernard"
+        ],
+        "locator": "Section Six, first paragraph on printed page twenty-two, read with Section Two, Table One, and Section Four, subsection Four.",
+        "path": "README.md",
+        "prior_credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard posed the realization or impossibility question for the four unresolved classes. This statement isolates the BDI plus minus case they identify.",
+        "revision": "4ef96025ce1d6c7046123e0348b8a1298a980714",
+        "sha256": "da91cdd09b2caa9ecd63143d7731e7f3159bdec1e20f3deeb3cedd515dddd917"
+      },
+      "state": "preparing",
+      "target_digest": "9abf9ac05e9b28e9bc2f7e8234e7bb7af22c2951f6379f10d7240dcdfafd13da"
+    }
+  }
 }
